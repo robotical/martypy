@@ -1,3 +1,7 @@
+Version 3.8.1 :
+- Replace pydub/FFmpeg speech processing and external audio players with pip-installed miniaudio and lameenc.
+- Remove the audioop compatibility dependency; speech needs no separate audio-tool installation or PATH setup on platforms with prebuilt wheels.
+
 Version 3.8.0 :
 - Add Translate and computer-language reporting APIs.
 - Add persistent speech voice, speed and accent settings, plus speech on the computer.

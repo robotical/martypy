@@ -704,15 +704,13 @@ class Marty(object):
 
     def speak_on_computer(self, words: str = "hello", voice: Optional[str] = None,
                           language: Optional[str] = None, speed: Optional[float] = None) -> bool:
-        """Speak through the computer and wait. Requires internet and FFmpeg/ffplay."""
-        from io import BytesIO
-        from pydub import AudioSegment
-        from pydub.playback import play
+        """Speak through the computer and wait. Requires internet access."""
+        from .SpeechAudio import play_mp3
         settings = self._get_speech_settings()
         audio = Text2Speech().speak(words, voice if voice is not None else settings["voice"],
                                   language if language is not None else settings["language"],
                                   speed if speed is not None else settings["speed"])
-        play(AudioSegment.from_file(BytesIO(audio), format="mp3"))
+        play_mp3(audio)
         return True
 
     def speak(self, words: str = "hello", voice: Optional[str] = None, blocking: Optional[bool] = False,

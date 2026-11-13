@@ -47,8 +47,10 @@ sys.path.append(str(cur_path.parent.resolve()))
 ## Speak and Translate
 
 The Speak and Translate APIs use Robotical's online services and require an internet
-connection. Speech synthesis and changing playback speed require FFmpeg on the
-computer; `speak_on_computer` also needs a supported audio player (such as ffplay).
+connection. Pip installs the speech audio components (`miniaudio` and `lameenc`)
+automatically, including codecs and computer playback support. Their prebuilt wheels
+bundle the native audio code on supported Windows, macOS and Linux systems, so no
+separate FFmpeg, ffplay, Homebrew installation or PATH configuration is needed.
 
 ```python
 my_marty.set_voice("FEMALE")        # Also MALE, KITTEN, ALIEN, GIANT, BOLT, STARLIGHT, WHIRLWIND
@@ -65,7 +67,7 @@ arguments to `speak`/`speak_on_computer` override them for that call. Translatio
 returns text, not speech, and raises an error if its online request fails. In Blocks,
 the matching calls use the existing browser extensions, and `get_language` reports
 the editor's language instead of the computer's Python locale. Browser speech uses
-the browser audio system, so it does not require a local FFmpeg installation.
+the browser audio system.
 
 ## Publishing
 

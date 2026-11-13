@@ -2,8 +2,7 @@ import requests
 import locale
 import math
 import re
-from pydub import AudioSegment
-from io import BytesIO
+from .SpeechAudio import prepare_speech
 
 
 # Voice IDs
@@ -317,15 +316,8 @@ class Text2Speech:
             "locale": locale_code, "gender": gender, "text": str(words)[:128]
         }, timeout=10)
         response.raise_for_status()
-        audio = AudioSegment.from_file(BytesIO(response.content), format="mp3")
-        if playback_rate != 1:
-            audio = audio._spawn(audio.raw_data, overrides={
-                "frame_rate": int(audio.frame_rate * playback_rate)
-            }).set_frame_rate(audio.frame_rate)
-        self.duration_ms = len(audio)
-        if playback_rate == 1:
-            return response.content
-        return audio.export(BytesIO(), format="mp3").getvalue()
+        audio, self.duration_ms = prepare_speech(response.content, playback_rate)
+        return audio
 
     def translate(self, words, language):
         """Translate text using the same online service as Blocks. Requires internet."""
