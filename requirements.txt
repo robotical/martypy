@@ -3,3 +3,4 @@ pyserial==3.5
 Requests==2.31.0
 miniaudio>=1.61
 lameenc>=1.7.0
+bleak>=0.19

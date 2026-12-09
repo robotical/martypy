@@ -46,9 +46,8 @@ sys.path.append(str(cur_path.parent.resolve()))
 
 ## Connect to Marty V2 over Bluetooth
 
-Install the Bluetooth extra with `python -m pip install --upgrade "martypy[bluetooth]"`.
-For an editable install from this checkout, use `python -m pip install -e ".[bluetooth]"`.
-Turn on Marty and Bluetooth on your computer, then disconnect any app already using Marty's Bluetooth connection.
+The standard MartyPy installation includes Bluetooth support. Turn on Marty and Bluetooth
+on your computer, then disconnect any app already using Marty's Bluetooth connection.
 
 ```python
 from martypy import Marty

@@ -115,7 +115,7 @@ def test_partial_connection_cleanup_and_retry(radio):
         transport.close()
 
 
-def test_missing_bluetooth_extra(monkeypatch):
+def test_missing_bluetooth_dependency(monkeypatch):
     monkeypatch.setitem(sys.modules, "bleak", None)
-    with pytest.raises(MartyConnectException, match=r"martypy\[bluetooth\]"):
+    with pytest.raises(MartyConnectException, match="python -m pip install --upgrade martypy"):
         Marty("ble")

@@ -1,3 +1,6 @@
+Version 3.9.1
+- The standard MartyPy installation now includes Bluetooth support for Marty V2 alongside USB and Wi-Fi.
+
 Version 3.9.0
 - Connect to Marty V2 over Bluetooth Low Energy with `Marty("bluetooth")`, or select a robot by its advertised name or address.
 - Install the optional Bluetooth dependency with `python -m pip install "martypy[bluetooth]"`. The `"ble"` alias supports the same connection options.

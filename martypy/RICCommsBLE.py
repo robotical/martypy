@@ -38,7 +38,8 @@ class RICCommsBLE(RICCommsBase):
                 from bleak import BleakClient, BleakScanner
             except ImportError as exc:
                 raise MartyConnectException(
-                    'Bluetooth requires Bleak. Install it with pip install "martypy[bluetooth]".'
+                    "Could not load Bluetooth support. Run python -m pip install --upgrade martypy "
+                    "in the Python environment running your program."
                 ) from exc
 
             self.commsParams.conn = openParams
