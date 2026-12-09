@@ -5,7 +5,7 @@ with open('README.md') as f:
 
 setup(
     name="martypy",
-    version="3.8.1",
+    version="3.9.0",
     description="Python library for Marty the Robot V1 and V2",
     long_description=readme,
     long_description_content_type="text/markdown",
@@ -26,6 +26,7 @@ setup(
     ],
 
     extras_require={
+        "bluetooth": ["bleak>=0.19"],
         "tests": [
             "pytest",
         ],

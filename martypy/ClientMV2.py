@@ -7,6 +7,7 @@ from typing import Callable, Dict, List, Optional, Union, Tuple
 from packaging import version
 
 from .ClientGeneric import ClientGeneric
+from .RICCommsBLE import RICCommsBLE
 from .RICCommsSerial import RICCommsSerial
 from .RICCommsWiFi import RICCommsWiFi
 from .RICCommsTest import RICCommsTest
@@ -36,9 +37,10 @@ class ClientMV2(ClientGeneric):
         '''
         Initialise connection to remote Marty
         Args:
-            client_type: 'wifi' (for WiFi), 'usb' (for usb serial), 'exp' (for expansion serial),
+            method: 'wifi' (for WiFi), 'ble' or 'bluetooth' (for Bluetooth LE),
+                'usb' (for usb serial), 'exp' (for expansion serial),
                 'test' (output is available via get_test_output())
-            locator: str, ipAddress, hostname, serial-port, name of test file etc
+            locator: str, ipAddress, hostname, Bluetooth name or address, serial-port, name of test file etc
                     depending on method
             serialBaud: serial baud rate
             port: IP port for websockets
@@ -103,6 +105,9 @@ class ClientMV2(ClientGeneric):
                     "ifType": ifType,
                 }
                 self.ricIF = RICInterface(RICCommsSerial())
+            elif method in RICCommsBLE.METHODS:
+                rifConfig = {"locator": locator}
+                self.ricIF = RICInterface(RICCommsBLE())
             elif method == "test":
                 rifConfig = {
                     "testFileName": locator
@@ -150,7 +155,9 @@ class ClientMV2(ClientGeneric):
             logger.debug("Starting to communicate with RIC")
 
         # Get the version of RIC
-        self._getRICVersion()
+        if not self._getRICVersion() and self._interfaceMethod in RICCommsBLE.METHODS:
+            self.close()
+            raise MartyConnectException("Marty did not answer the version request over Bluetooth")
 
         # Debug
         if self.DEBUG_CONNECTION_PROCESS:
@@ -193,10 +200,12 @@ class ClientMV2(ClientGeneric):
         if self.isClosing:
             return
         self.isClosing = True
-        # Send unsubscribe request
-        self._unsubscribeFromPubMessages()
-        # Close the RIC interface
-        self.ricIF.close()
+        try:
+            # The firmware publishes to BLE automatically while notifications are enabled.
+            if self._interfaceMethod not in RICCommsBLE.METHODS:
+                self._unsubscribeFromPubMessages()
+        finally:
+            self.ricIF.close()
 
     def wait_if_required(self, expected_wait_ms: int, blocking_override: Union[bool, None]):
         if not self.is_blocking(blocking_override):
@@ -1082,7 +1091,7 @@ class ClientMV2(ClientGeneric):
                 logger.exception("Logging callback failed:")
 
     def _msgTimerCallback(self) -> None:
-        if self.isClosing:
+        if self.isClosing or self._interfaceMethod in RICCommsBLE.METHODS:
             return
         self._subscribeToPubMessages(False)
 

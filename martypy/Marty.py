@@ -32,6 +32,8 @@ class Marty(object):
         'exp'    : ClientMV2,
         'usb'    : ClientMV2,
         'wifi'   : ClientMV2,
+        'ble'    : ClientMV2,
+        'bluetooth': ClientMV2,
         'test'   : ClientMV2,
     }
 
@@ -123,6 +125,7 @@ class Marty(object):
         For example:
 
             * `Marty("wifi", "192.168.86.53")` to connect to Marty via WiFi on IP Address 192.168.0.53
+            * `Marty("bluetooth", "My Marty")` to connect to Marty V2 by its advertised Bluetooth name
             * `Marty("usb", "COM2")` on a Windows computer with Marty connected by USB cable to COM2
             * `Marty("usb", "/dev/tty.SLAB_USBtoUART")` on a Mac computer with Marty connected by USB cable to /dev/tty.SLAB_USBtoUART
             * `Marty("exp", "/dev/ttyAMA0")` on a Raspberry Pi computer with Marty connected by expansion cable to /dev/ttyAMA0
@@ -147,7 +150,7 @@ class Marty(object):
 
         Args:
             method: method of connecting to Marty - it may be: "usb",
-                "wifi", "socket" (Marty V1) or "exp" (expansion port used to connect
+                "wifi", "bluetooth" (or "ble", Marty V2), "socket" (Marty V1) or "exp" (expansion port used to connect
                 to a Raspberry Pi, etc)
             locator: location to connect to, depending on the method of connection this
                 is the serial port name, network (IP) Address or network name (hostname) of Marty
@@ -156,6 +159,8 @@ class Marty(object):
                 `locator` can be left out and the Marty will be found automatically.
                 If multiple Martys are detected, one of them will be chosen
                 arbitrarily and connected to.
+                For Bluetooth, use the advertised name or address (device UUID on macOS).
+                Leave it out to connect when exactly one Marty V2 is advertising.
             blocking: Default movement command mode for this `Marty` instance.
                 * `True` (default): blocking mode
                 * `False`: non-blocking mode

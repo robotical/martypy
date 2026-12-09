@@ -44,6 +44,27 @@ cur_path = pathlib.Path(__file__).parent.resolve()
 sys.path.append(str(cur_path.parent.resolve()))
 ```
 
+## Connect to Marty V2 over Bluetooth
+
+Install the Bluetooth extra with `python -m pip install --upgrade "martypy[bluetooth]"`.
+For an editable install from this checkout, use `python -m pip install -e ".[bluetooth]"`.
+Turn on Marty and Bluetooth on your computer, then disconnect any app already using Marty's Bluetooth connection.
+
+```python
+from martypy import Marty
+
+marty = Marty("bluetooth")  # Connect when exactly one Marty V2 is advertising
+try:
+    print(marty.get_battery_remaining())
+finally:
+    marty.close()
+```
+
+If several Martys are nearby, the connection error lists their names and addresses.
+Use `Marty("bluetooth", "My Marty")` with your robot's advertised name, or pass its
+Bluetooth address (device UUID on macOS). You can use `"ble"` as an alias for
+`"bluetooth"` in either form. URL-style locators such as `Marty("bluetooth://My Marty")` also work.
+
 ## Speak and Translate
 
 The Speak and Translate APIs use Robotical's online services and require an internet

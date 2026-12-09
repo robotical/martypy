@@ -1,3 +1,7 @@
+Version 3.9.0
+- Connect to Marty V2 over Bluetooth Low Energy with `Marty("bluetooth")`, or select a robot by its advertised name or address.
+- Install the optional Bluetooth dependency with `python -m pip install "martypy[bluetooth]"`. The `"ble"` alias supports the same connection options.
+
 Version 3.8.1 :
 - Replace pydub/FFmpeg speech processing and external audio players with pip-installed miniaudio and lameenc.
 - Remove the audioop compatibility dependency; speech needs no separate audio-tool installation or PATH setup on platforms with prebuilt wheels.
